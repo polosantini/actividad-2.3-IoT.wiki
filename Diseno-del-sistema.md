@@ -26,22 +26,22 @@ flowchart LR
     NC1["Nodo-Nivel-Chia<br/>nivel, caudal"]
     NC2["Nodo-Meteo-Chia<br/>temp, humedad, lluvia"]
     GC["GW-Chia<br/>AP + DHCP + NAT"]
-    NC1 -. 802.11 .-> GC
-    NC2 -. 802.11 .-> GC
+    NC1 -.->|802.11| GC
+    NC2 -.->|802.11| GC
   end
   subgraph CAJ["Cajicá (WSN Wi-Fi)"]
     NJ1["Nodo-Nivel-Cajica"]
     NJ2["Nodo-Meteo-Cajica"]
     GJ["GW-Cajica"]
-    NJ1 -. 802.11 .-> GJ
-    NJ2 -. 802.11 .-> GJ
+    NJ1 -.->|802.11| GJ
+    NJ2 -.->|802.11| GJ
   end
   subgraph ZIP["Zipaquirá (WSN Wi-Fi)"]
     NZ1["Nodo-Nivel-Zipaquira"]
     NZ2["Nodo-Meteo-Zipaquira"]
     GZ["GW-Zipaquira"]
-    NZ1 -. 802.11 .-> GZ
-    NZ2 -. 802.11 .-> GZ
+    NZ1 -.->|802.11| GZ
+    NZ2 -.->|802.11| GZ
   end
   subgraph ISP["ISP / Internet (Bogotá)"]
     PC1["SW-POP-Chia"]
@@ -50,9 +50,9 @@ flowchart LR
     CORE["SW-CORE-FIBRA"]
     ACC["SW-ACCESO-ISP"]
     R["R-ISP (2911)<br/>DHCP / enrutamiento"]
-    PC1 == fibra SM ==> CORE
-    PJ1 == fibra SM ==> CORE
-    PZ1 == fibra SM ==> CORE
+    PC1 ==>|fibra SM| CORE
+    PJ1 ==>|fibra SM| CORE
+    PZ1 ==>|fibra SM| CORE
     CORE --> ACC --> R
   end
   subgraph NUBE["Plataforma IoT (nube)"]
