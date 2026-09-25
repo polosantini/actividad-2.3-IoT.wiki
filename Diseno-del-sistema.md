@@ -84,7 +84,7 @@ En la vista física de Packet Tracer cada municipio es una **ciudad independient
 | WSN por municipio (privada, detrás de NAT) | `192.168.25.0/24`, GW `.1`, DHCP `.100–.149` | Nodos SBC (DHCP) |
 | Acceso ISP | `200.10.0.0/24`, GW `200.10.0.1` | WAN de los gateways (DHCP del ISP: `.11–.13`) |
 | Nube / Plataforma IoT | `200.20.0.0/24`, GW `200.20.0.1` | `Plataforma-IoT` `.10` (estática), `Broker-MQTT` `.20` (DHCP con exclusión `.1–.19`) |
-| Usuario final | `200.30.0.0/24`, GW `200.30.0.1` | `Usuario-Dashboard` `.10` |
+| Usuario final | `200.30.0.0/24`, GW `200.30.0.1` | `Usuario-Dashboard` `.10` (estática) |
 
 | Nombre DNS | IP |
 |---|---|
