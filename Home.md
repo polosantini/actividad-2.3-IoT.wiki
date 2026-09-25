@@ -22,7 +22,7 @@ El dispositivo del Challenge se replica como una **red distribuida de nodos de m
 | Red de sensores (WSN) | WLAN IEEE 802.11 por municipio, un AP por sitio |
 | Gateway | Home Gateway por municipio (AP + DHCP + NAT) |
 | Conectividad a Internet | POP del ISP por municipio con uplink de fibra monomodo hacia el núcleo del ISP en Bogotá |
-| Plataforma IoT (nube) | Broker MQTT (`200.20.0.20:1883`) + servidor web/DNS (`200.20.0.10`) |
+| Plataforma IoT (nube) | Broker MQTT (`200.20.0.20:1883`) + servidor web/DNS (`200.20.0.10`) — el dashboard HTTP es una vista estática de referencia con los valores de la prueba MQTT |
 | Usuario final | PC con navegador (dashboard HTTP) y cliente MQTT suscrito a `sabana/#` |
 
 Archivo de simulación: `Actividad_2.3_IoT_Hidrico.pkt` (Cisco Packet Tracer 9.0.1).
