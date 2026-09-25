@@ -28,7 +28,7 @@ Otros protocolos IoT considerados: **CoAP** (UDP, request/response, útil en dis
 |---|---|
 | Publicadores | 6 nodos SBC (`Nodo-Nivel-*`, `Nodo-Meteo-*`) |
 | Broker | `Broker-MQTT` (200.20.0.20:1883) en la nube |
-| Suscriptores | `Usuario-Dashboard` (`sabana/#`); la plataforma o el tablero consumen los mismos tópicos |
+| Suscriptores | `Usuario-Dashboard` (cliente MQTT, suscrito a `sabana/#`, recibe los 15 mensajes en vivo). La `Plataforma-IoT` expone un dashboard HTTP con los mismos valores como vista de referencia del diseño — el Server-PT de Packet Tracer no soporta un cliente MQTT propio; en una implementación real correría un backend suscrito al broker que actualiza la página dinámicamente y persiste el histórico. |
 
 ## Tópicos (por punto de monitoreo y variable)
 
@@ -57,3 +57,5 @@ Formato: `sabana/<municipio>/<variable>`
 | NORMAL | ≥ 120 cm |
 | ALERTA | 60 – 119 cm |
 | CRÍTICO | < 60 cm |
+
+Consideración de seguridad: esta validación usa MQTT sobre TCP 1883 sin cifrado ni autenticación, ya que Packet Tracer no simula MQTT sobre TLS. En una implementación real se recomendaría MQTT sobre TLS (puerto 8883) con autenticación por usuario/contraseña o certificados por nodo, y ACLs en el broker para restringir qué tópicos puede publicar/suscribir cada dispositivo.
