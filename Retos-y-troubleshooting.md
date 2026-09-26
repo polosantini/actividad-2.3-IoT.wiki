@@ -11,6 +11,7 @@
 | 7 | `mqttbroker enable-service` fallaba en el Server (`'NoneType' object has no attribute 'listen'`) | La app MQTT Broker no puede abrir su servidor TCP en un Server-PT | Ejecutar el broker en una **SBC** con módulo Ethernet, como en el ejemplo oficial de Cisco |
 | 8 | El cliente MQTT se conectaba y se desconectaba enseguida (`Connection change type: 1`) | Consecuencia del reto 6: el broker no tenía ruta de regreso | Resuelto con el reto 6. Luego: `Success: Connected to broker at 200.20.0.20` |
 | 9 | Los primeros `ping` se pierden (`Request timed out`) | Resolución ARP inicial en cada salto | Comportamiento esperado; los siguientes paquetes responden |
+| 10 | El enlace gateway↔POP se cae en cada municipio (interfaz `down/down`) al tenerlos modelados como ciudades físicamente separadas en la vista Physical | El cobre UTP no soporta más de 100 m, y la escala del grid de esa vista (200 m/celda a nivel "City") ubica los sitios por encima de ese límite | Se documenta como limitación de la simulación física de Packet Tracer. La topología se mantiene separada por municipio para reflejar el diseño real; el diseño lógico (IPs, MQTT, dashboard) fue validado en un estado previo, cuyos resultados —TTL 126, publicación/suscripción MQTT completa— quedan documentados en este mismo troubleshooting como evidencia |
 
 ## Lecciones
 
